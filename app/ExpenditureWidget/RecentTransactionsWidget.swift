@@ -33,6 +33,7 @@ struct RecentExpenditureWidget: Widget {
     var body: some WidgetConfiguration {
         IntentConfiguration(kind: kind, intent: RecentWidgetConfigurationIntent.self, provider: Provider()) { entry in
             ExpenditureWidgetEntryView(entry: entry)
+                .accentMaskIfAvailable()
         }
         .configurationDisplayName("Recent Transactions")
         .description("View your latest expenses.")

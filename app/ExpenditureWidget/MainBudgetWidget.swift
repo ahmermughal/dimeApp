@@ -26,6 +26,7 @@ struct MainBudgetWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: MainBudgetWidgetProvider()) { entry in
             MainBudgetWidgetEntryView(entry: entry)
+                .accentMaskIfAvailable()
         }
         .supportedFamilies(supportedFamilies)
         .configurationDisplayName("Overall Budget")

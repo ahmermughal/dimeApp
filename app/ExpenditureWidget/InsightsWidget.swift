@@ -15,6 +15,7 @@ struct InsightsWidget: Widget {
     var body: some WidgetConfiguration {
         IntentConfiguration(kind: kind, intent: InsightsWidgetConfigurationIntent.self, provider: InsightsProvider()) { entry in
             InsightsWidgetEntryView(entry: entry)
+                .accentMaskIfAvailable()
         }
         .configurationDisplayName("Insights")
         .description("Analyse your expenditure breakdowns over various time periods.")
@@ -462,7 +463,8 @@ struct InsightsWidgetEntryView: View {
                                 }
                                 .frame(width: proxy.size.width)
                                 .frame(maxHeight: .infinity)
-
+                                .background(Color.clear)
+                                
                                 HStack(spacing: 4) {
                                     Text(getAverageText())
                                         .lineLimit(1)
@@ -485,11 +487,10 @@ struct InsightsWidgetEntryView: View {
                     .padding([.trailing], 20)
                     .frame(width: 185)
                     .frame(maxHeight: .infinity)
-                    .background(Color.PrimaryBackground)
-
+                    .background(Color.clear)
+                    
                     InsightsWidgetCategoryBreakdownView(amount: entry.amount, income: entry.income, categories: entry.categories, duration: entry.duration, ios17: true)
-//                    .frame(width: proxy.size.width * 0.43)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
